@@ -126,13 +126,14 @@ function doLogin(){
   call('apiLogin',[p],function(r){PIN=p;ME=r;sessionStorage.setItem('ahok_pin',p);kasirHome();});
 }
 function logout(){sessionStorage.removeItem('ahok_pin');PIN='';ME=null;kasirLogin();}
-function kasirHome(){
-  var tabs='<div class="tabs"><button onclick="kasirHome()">Customer</button><button class="sec" onclick="cekStrukForm()">Cek struk</button>'+
-    (ME.peran==='OWNER'?'<button class="sec" onclick="ownerHome()">Owner</button>':'')+'<button class="sec" onclick="logout()">Keluar</button></div>';
+function kasirHome(tab){
+  tab=tab||'cust'; function c(t){return t===tab?'':' class="sec"';}
+  var tabs='<div class="tabs"><button'+c('cust')+' onclick="kasirHome()">Customer</button><button'+c('struk')+' onclick="cekStrukForm()">Cek struk</button>'+
+    (ME.peran==='OWNER'?'<button'+c('owner')+' onclick="ownerHome()">Owner</button>':'')+'<button class="sec" onclick="logout()">Keluar</button></div>';
   $('app').innerHTML='<h1>Kasir '+esc(INFO.toko)+'</h1><div class="muted">Login: '+esc(ME.nama)+' ('+ME.peran+')</div>'+tabs+
-   '<div class="card"><label>Nomor HP customer</label><div class="row"><input id="khp" type="tel" inputmode="numeric" placeholder="08..." onkeydown="if(event.key===\'Enter\')cari()">'+
-   '</div><button onclick="cari()">Cari</button></div><div id="kres"></div>';
-  $('khp').focus();
+   (tab==='cust'?'<div class="card"><label>Nomor HP customer</label><div class="row"><input id="khp" type="tel" inputmode="numeric" placeholder="08..." onkeydown="if(event.key===\'Enter\')cari()">'+
+   '</div><button onclick="cari()">Cari</button></div>':'')+'<div id="kres"></div>';
+  if(tab==='cust') $('khp').focus();
 }
 function cari(hp){
   hp=hp||$('khp').value; if(digits(hp).length<9){toast('Nomor HP belum lengkap');return;}
@@ -210,7 +211,7 @@ function kDaftar(hp){
   call('apiKasirDaftar',[PIN,hp,n,$('klahir').value],function(r){toast('Terdaftar');tampilCust(r);});
 }
 function cekStrukForm(){
-  kasirHome();
+  kasirHome('struk');
   $('kres').innerHTML='<div class="card"><h2>Cek nomor struk</h2><input id="cno" placeholder="#12-34044"><button onclick="cekStruk()">Cek</button><div id="cres"></div></div>';
 }
 function cekStruk(){
@@ -222,7 +223,7 @@ function cekStruk(){
 
 /* ============ OWNER ============ */
 function ownerHome(){
-  kasirHome();
+  kasirHome('owner');
   $('kres').innerHTML='<div class="card"><h2>Hari ini</h2><div id="rk">...</div></div>'+
    '<div class="card"><h2>Saldo awal / koreksi</h2><div class="muted">Saldo awal = pindahan kupon lama dari WA. Koreksi boleh minus.</div>'+
    '<label>No HP (harus sudah terdaftar)</label><input id="ohp" type="tel">'+
