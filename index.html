@@ -120,7 +120,9 @@ function cKirim(){
   for(var j=0;j<list.length;j++){ if(!list[j].total){toast('Isi total struk');return;} }
   call('apiStrukMandiri',[$('hp').value,list],function(r){
     custTampil(r);
-    $('chasil').innerHTML='<div class="warn good">Berhasil! +'+r.hasil.dapat+' kupon dari struk #'+esc(r.hasil.struk.join(', #'))+' 🎉</div>';
+    var x=r.hasil, g=x.digabung?'<br><span class="muted">Digabung dengan struk lain hari ini: total '+rp(x.totalHari)+'</span>':'';
+    $('chasil').innerHTML=x.dapat>0?'<div class="warn good">Berhasil! +'+x.dapat+' kupon dari struk #'+esc(x.struk.join(', #'))+' 🎉'+g+'</div>'
+      :'<div class="warn">Struk #'+esc(x.struk.join(', #'))+' tercatat ✔<br>Total hari ini '+rp(x.totalHari)+'. Kurang '+rp(x.kurang)+' lagi untuk 1 kupon (struk lain hari ini otomatis digabung).</div>';
     $('chasil').scrollIntoView({behavior:'smooth'});
   });
 }
