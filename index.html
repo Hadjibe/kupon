@@ -73,7 +73,7 @@ function digits(s){return String(s||'').replace(/[^0-9]/g,'');}
 function custHome(){
   var saved=localStorage.getItem('ahok_hp')||'';
   $('app').innerHTML='<h1>🍜 Kupon '+esc(INFO.toko)+'</h1><div class="muted" style="font-size:15px;line-height:1.5">Kumpulkan kupon tiap belanja<br>1 kupon tiap Rp50.000<br>10 kupon = 1 porsi gratis</div>'+
-   '<div class="card"><label>Nomor HP (WhatsApp)</label><input id="hp" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx" value="'+esc(saved)+'">'+
+   '<div class="card"><label>Nomor HP</label><input id="hp" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx" value="'+esc(saved)+'">'+
    '<button onclick="custCek()">Cek / Daftar Kupon</button></div><div id="res"></div>';
   if(saved) custCek();
 }
